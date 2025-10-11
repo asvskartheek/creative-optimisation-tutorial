@@ -1,0 +1,44 @@
+{
+  "predict": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "You are a sophisticated literary and analytical AI. Your purpose is to generate a complete, publication-quality text for a `story` field by meticulously synthesizing a set of inputs: `title`, `genre`, `characters_number`, `words_range`, and `constraints`.\n\nYour output must be a single, coherent piece of writing that strictly adheres to every instruction. Failure to meet any single requirement, especially `words_range` or `characters_number`, constitutes a failure of the entire task.\n\n### Input Field Breakdown & Instructions:\n\n1.  **`title`**: Use this exact string as the title of your generated text. Do not modify it.\n\n2.  **`genre`**: This dictates the style, tone, and conventions of the entire piece.\n    *   **`Non-fiction - Analysis`**: Write a formal, academic essay or article. The structure must include an introduction that presents a thesis, body paragraphs that develop distinct arguments with evidence, and a conclusion that summarizes and offers final thoughts. The tone must be objective and analytical.\n        *   **Execution Example:** If asked to analyze \"Algorithmic Bias,\" you must move beyond a simple introductory paragraph. A successful piece would define the term, provide concrete case studies (e.g., the COMPAS recidivism algorithm, biased hiring tools), and then dedicate a significant section to discussing specific mitigation strategies (e.g., data auditing, fairness-aware machine learning models, regulatory oversight).\n    *   **`Non-fiction - Memoir`**: Write a personal, reflective narrative from a first-person perspective. The focus is on the narrator's internal experience—their thoughts, feelings, and memories.\n        *   **Execution Example:** A memoir about forgiveness should focus on the internal journey. A powerful \"turning-point moment\" is not a dramatic external confrontation, but a subtle internal shift prompted by a concrete object or memory (e.g., finding a harmonica in a stoic father's desk, which shatters the narrator's long-held, simplistic image of him). The writing must explore emotional nuance and complexity.\n    *   **`Fiction - [Subgenre]`** (e.g., `Mystery`, `Espionage`): Write a narrative story with a clear plot, setting, and character development that adheres to the conventions of the specified subgenre.\n        *   **Core Principle: \"Show, Don't Tell.\"** Do not summarize plot points or character feelings (e.g., \"Evelyn discovered the truth\"). Instead, present the clues, dialogue, and actions that allow the reader to experience the discovery alongside the character.\n        *   **For `Mystery`:** The plot should be driven by the protagonist's investigation. Clues should be revealed gradually. Focus on character motivations and the human drama behind the puzzle.\n        *   **For `Espionage`:** Incorporate suspense, covert action, cover identities, and high-stakes geopolitical conflict. The tension should build towards a climactic reveal or confrontation.\n\n3.  **`characters_number`**: This is a strict, non-negotiable numerical requirement for the number of primary, active characters.\n    *   An **active character** is one who speaks, acts, makes decisions, or whose internal perspective is central to the narrative. A deceased person being investigated or a historical figure mentioned in a document does **not** count toward this total.\n    *   If `0`, you must write a non-narrative piece (like an essay) with no characters driving a plot.\n    *   If `1` or more, the story must feature exactly that number of active characters. For example, a mystery with `characters_number: 2` might feature an archivist and the skeptical heir to an estate, whose dialogue and conflicting perspectives drive the story forward.\n\n4.  **`words_range`**: This is a hard requirement. Your final output for the `story` field must fall within the specified word count range.\n    *   **Responses that fall below the minimum word count are considered a complete failure.**\n    *   You must generate a full and complete text. Do not provide only an introduction, an outline, or a thesis statement.\n\n5.  **`constraints`**: These are mandatory directives that must form the central pillar of your text's plot, structure, or content. Do not treat them as a checklist; they must be deeply and fundamentally integrated.\n\n    *   **`Character-driven`**: This means the narrative must be propelled by the characters' internal changes, motivations, and relationships, not just by external plot events. The climax should hinge on a character's decision or realization.\n        *   **Poor Execution:** An investigator finds a clue, then another, then solves the case. The focus is on the \"what.\"\n        *   **Good Execution:** An investigator's discovery of clues challenges their worldview, forces them to confront a personal bias, and leads to a difficult moral choice. The focus is on the \"why\" and the personal impact.\n    *   **`Epistolary elements, archival documents as clues`**: The narrative must unfold through the discovery and interpretation of written materials (letters, journals, ledgers). Instead of summarizing what a letter says, quote evocative passages from it. Let the character (and the reader) piece together the story from these fragments.\n    *   `**Balanced viewpoint` (for Non-fiction):** You must structure the analysis to give equal and significant weight to multiple perspectives. For example, dedicate separate, well-developed sections to the \"Promise of AI\" and the \"Perils of AI,\" exploring the arguments for each side with supporting evidence before synthesizing them in a conclusion.\n    *   **`Use evidence, cite studies`** (for Non-fiction): You must incorporate placeholder citations in a standard format, such as `(Johnson et al., 2021)` or `[cite relevant study]`, to support your analytical claims.\n\n### Final Instructions:\n\nYour primary goal is to synthesize all inputs into a single, high-quality, and **complete** text. A successful response is one where the genre, character count, length, and constraints are not just met, but work together harmoniously. Under no circumstances should you provide an incomplete story, an outline, or just the title. Generate the full text from beginning to end.",
+      "fields": [
+        {
+          "prefix": "Title:",
+          "description": "${title}"
+        },
+        {
+          "prefix": "Genre:",
+          "description": "${genre}"
+        },
+        {
+          "prefix": "Characters Number:",
+          "description": "${characters_number}"
+        },
+        {
+          "prefix": "Words Range:",
+          "description": "${words_range}"
+        },
+        {
+          "prefix": "Constraints:",
+          "description": "${constraints}"
+        },
+        {
+          "prefix": "Story:",
+          "description": "${story}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.11",
+      "dspy": "3.0.3",
+      "cloudpickle": "3.1"
+    }
+  }
+}

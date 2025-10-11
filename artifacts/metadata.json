@@ -1,0 +1,15 @@
+{
+  "dspy_version": "3.0.3",
+  "teacher_model": "gemini/gemini-2.5-pro",
+  "student_model": "lm_studio/gemma-3-1b",
+  "judge_model": "gemini/gemini-2.5-flash-preview-09-2025",
+  "temperatures": {
+    "teacher": 0.75,
+    "student": 0.75,
+    "judge": 0.2
+  },
+  "train_examples": 19,
+  "val_examples": 29,
+  "train_ratio": 0.4,
+  "seed": 42
+}
